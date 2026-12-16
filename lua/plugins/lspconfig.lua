@@ -74,7 +74,7 @@ return { -- LSP Configuration & Plugins
           map('gR', function()
             local build = require 'plugins.lsp.roslyn'
             build()
-            vim.cmd [[LspRestart roslyn]]
+            vim.cmd [[lsp restart roslyn]]
           end, 'Restart Roslyn')
         end
       end,
