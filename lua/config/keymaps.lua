@@ -99,12 +99,11 @@ vim.keymap.set('n', '<leader>pO', [[o<esc>""p]])
 
 -- toggle fold method
 vim.keymap.set('n', '<leader>zt', function()
-  ---@diagnostic disable-next-line: undefined-field
-  if vim.opt_local.foldmethod:get() == 'manual' then
-    vim.opt_local.foldmethod = 'indent'
+  if vim.wo[0][0].foldmethod == 'manual' then
+    vim.wo[0][0].foldmethod = 'indent'
     return 'zM'
   else
-    vim.opt_local.foldmethod = 'manual'
+    vim.wo[0][0].foldmethod = 'manual'
     return 'zR'
   end
 end, { expr = true })
@@ -126,5 +125,3 @@ vim.keymap.set('n', '<M-j>', [[<cmd>m .+1<cr>]])
 vim.keymap.set('n', '<M-k>', [[<cmd>m .-2<cr>]])
 vim.keymap.set('v', '<M-k>', [[:m '<-2<cr>gv=gv]])
 vim.keymap.set('v', '<M-j>', [[:m '>+1<cr>gv=gv]])
-
-

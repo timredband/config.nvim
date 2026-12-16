@@ -1,1 +1,1 @@
-vim.opt_local.listchars = { tab = '  ', trail = '·', nbsp = '␣' }
+vim.wo.listchars = { tab = '  ', trail = '·', nbsp = '␣' }
