@@ -4,7 +4,11 @@ vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
 vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
 vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
 
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+vim.keymap.set('n', '<Esc>', function()
+  vim.cmd.nohlsearch()
+  local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = 'Clear search highlight and multicursors' })
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>l', vim.diagnostic.setloclist, { desc = 'Open diagnostic [L]ocation list' })
@@ -61,7 +65,7 @@ vim.keymap.set('n', '<M-n>', '<cmd>lnext<CR>zvzz')
 vim.keymap.set('n', '<M-m>', '<cmd>lprev<CR>zvzz')
 
 -- close quicklist, location list, trouble list easier
-vim.keymap.set('n', 'Q', '<cmd>cclose<CR><cmd>lclose<CR><cmd>Trouble close<CR>')
+vim.keymap.set('n', '<leader>q', '<cmd>cclose<CR><cmd>lclose<CR><cmd>Trouble close<CR>')
 
 -- [p]aste over [w]ord
 vim.keymap.set('n', '<leader>pw', function()
