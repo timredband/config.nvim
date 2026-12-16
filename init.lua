@@ -17,5 +17,7 @@ require('lazy').setup {
   },
 }
 
+require('vim._core.ui2').enable {}
+
 -- :syntax match NonASCII "[^\x00-\x7F]"
 -- :highlight NonASCII ctermbg=red guibg=red
