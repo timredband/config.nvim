@@ -8,6 +8,9 @@ return {
         comments = { italic = false },
         keywords = { italic = false },
       },
+      on_highlights = function(hl, c)
+        hl.MCursor = { bg = c.magenta2, fg = c.black, bold = true }
+      end,
     }
 
     vim.cmd.colorscheme 'tokyonight-night'
