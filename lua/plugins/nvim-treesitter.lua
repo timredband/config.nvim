@@ -14,7 +14,7 @@ return { -- Highlight, edit, and navigate code
   end,
   config = function()
     -- Ensure basic parsers are installed
-    local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+    local parsers = { 'bash', 'c', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
     require('nvim-treesitter').install(parsers)
 
     ---@param buf integer
@@ -52,7 +52,7 @@ return { -- Highlight, edit, and navigate code
 
       -- Enable treesitter based indentation
       if has_indent_query then
-        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        vim.bo.indentexpr = require('nvim-treesitter').indentexpr
       end
     end
 

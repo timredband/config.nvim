@@ -18,8 +18,7 @@ return { -- LSP Configuration & Plugins
         -- Jump to the definition of the word under your cursor.
         --  This is where a variable was first declared, or where a function is defined, etc.
         --  To jump back, press <C-T>.
-        map('grd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
-        map('gd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
+        map({ 'grd', 'gd' }, require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
 
         -- Find references for the word under your cursor.
         map('grr', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
